@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1 class="mb-8 text-3xl font-bold text-green-700">
+    Maqolalar
+</h1>
+
+<div class="grid grid-cols-3 gap-6">
+
+    {% for maqola in maqolalar %}
+    <div class="bg-white border border-gray-200 rounded-lg shadow-md
+                dark:bg-gray-800 dark:border-gray-700">
+
+        <div class="p-5 flex flex-col h-full">
+
+            <h5 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">
+                {{ maqola.title }}
+            </h5>
+
+            <p class="mb-4 text-gray-600 dark:text-gray-400 flex-grow">
+                {{ maqola.subtitle }}
+            </p>
+
+            <a href="{% url 'detail' maqola.id %}"
+               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium
+                      text-white bg-green-700 rounded-lg hover:bg-green-800">
+                O‘qish
+            </a>
+
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock content %}
