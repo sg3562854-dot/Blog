@@ -19,7 +19,7 @@
 
             <!-- LOGO -->
             <a href="/" class="text-lg font-bold tracking-wide">
-                Blog<span class="text-emerald-500"> | </span>PortFolio
+                Articles<span class="text-emerald-500"> | By | </span>Omonov
             </a>
 
             <!-- DESKTOP MENU -->
@@ -27,28 +27,14 @@
                 <a href="#" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition">Home</a>
                 <a href="#" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition">About</a>
                 <a href="#" class="text-sm font-medium text-emerald-400">Articles</a>
-                <a href="#" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition">Projects</a>
-                <a href="#" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition">Contact</a>
+                {% if request.user.is_authenticated %}<a href="{% url "profile" %}" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition">Profilega Kirish</a>
+                {% else %}
+                <a href="{% url "user_logout" %}" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition">Profiledan chiqish</a>
+                {% endif %}
             </div>
-
-            <!-- MOBILE BUTTON -->
-            <button id="menuBtn"
-                class="md:hidden rounded-lg border border-zinc-700 p-2 text-zinc-300 hover:text-white">
-                ☰
-            </button>
         </div>
     </div>
 
-    <!-- MOBILE MENU -->
-    <div id="mobileMenu" class="hidden border-t border-zinc-800 bg-zinc-950 md:hidden">
-        <div class="flex flex-col gap-4 px-6 py-6">
-            <a href="#" class="text-zinc-300 hover:text-emerald-400">Home</a>
-            <a href="#" class="text-zinc-300 hover:text-emerald-400">About</a>
-            <a href="#" class="text-emerald-400">Articles</a>
-            <a href="#" class="text-zinc-300 hover:text-emerald-400">Projects</a>
-            <a href="#" class="text-zinc-300 hover:text-emerald-400">Contact</a>
-        </div>
-    </div>
 </nav>
 
 <!-- PAGE CONTENT -->

@@ -1,0 +1,132 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<div class="flex min-h-[70vh] items-center justify-center">
+
+    <!-- LOGIN CARD -->
+    <div
+        class="w-full max-w-md rounded-3xl border border-zinc-800
+               bg-zinc-900/80 p-8 shadow-2xl backdrop-blur">
+
+        <!-- HEADER -->
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-zinc-100">
+                Xush kelibsiz 👋
+            </h1>
+            <p class="mt-2 text-sm text-zinc-400">
+                Hisobingizga kiring
+            </p>
+        </div>
+
+        <!-- FORM -->
+        <form method="post" action="{% url "login_profile" %}" class="space-y-6">
+            {% csrf_token %}
+
+            {% if messages %}
+  <div class="mx-auto mb-14 max-w-4xl space-y-4">
+    {% for message in messages %}
+
+      {% if message.tags == "success" %}
+        <div class="flex items-center gap-3 rounded-2xl border border-emerald-500/30
+                    bg-gradient-to-r from-emerald-500/10 to-emerald-500/5
+                    px-6 py-4 text-sm text-emerald-300 shadow-xl">
+          <span class="text-lg">✅</span>
+          <span>{{ message }}</span>
+        </div>
+
+      {% elif message.tags == "error" %}
+        <div class="flex items-center gap-3 rounded-2xl border border-red-500/30
+                    bg-gradient-to-r from-red-500/10 to-red-500/5
+                    px-6 py-4 text-sm text-red-300 shadow-xl">
+          <span class="text-lg">❌</span>
+          <span>{{ message }}</span>
+        </div>
+
+      {% elif message.tags == "warning" %}
+        <div class="flex items-center gap-3 rounded-2xl border border-yellow-500/30
+                    bg-gradient-to-r from-yellow-500/10 to-yellow-500/5
+                    px-6 py-4 text-sm text-yellow-300 shadow-xl">
+          <span class="text-lg">⚠️</span>
+          <span>{{ message }}</span>
+        </div>
+
+      {% else %}
+        <div class="flex items-center gap-3 rounded-2xl border border-zinc-700
+                    bg-zinc-900 px-6 py-4 text-sm text-zinc-300 shadow-xl">
+          <span class="text-lg">ℹ️</span>
+          <span>{{ message }}</span>
+        </div>
+      {% endif %}
+
+    {% endfor %}
+  </div>
+{% endif %}
+
+            <!-- USERNAME -->
+            <div>
+                <label class="mb-2 block text-sm font-medium text-zinc-300">
+                    Email
+                </label>
+                <input
+                placeholder="Email kiriting"
+                    type="text"
+                    name="email"
+                    required
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950
+                           px-4 py-3 text-sm text-zinc-100
+                           placeholder-zinc-500 focus:border-emerald-500
+                           focus:outline-none focus:ring-1 focus:ring-emerald-500">
+            </div>
+
+            <!-- PASSWORD -->
+            <div>
+                <label class="mb-2 block text-sm font-medium text-zinc-300">
+                    Parol
+                </label>
+                <input
+                placeholder="Parol kiriting"
+                    type="password"
+                    name="password"
+                    required
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950
+                           px-4 py-3 text-sm text-zinc-100
+                           placeholder-zinc-500 focus:border-emerald-500
+                           focus:outline-none focus:ring-1 focus:ring-emerald-500">
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex items-center justify-between text-sm">
+                <label class="flex items-center gap-2 text-zinc-400">
+                    <input type="checkbox"
+                           class="rounded border-zinc-700 bg-zinc-900 text-emerald-500 focus:ring-emerald-500">
+                    Eslab qolish
+                </label>
+
+                <a href="#" class="text-emerald-400 hover:text-emerald-300">
+                    Parolni unutdingizmi?
+                </a>
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit"
+                class="w-full rounded-xl bg-emerald-600 py-3
+                       text-sm font-semibold text-white
+                       transition hover:bg-emerald-500
+                       hover:shadow-lg hover:shadow-emerald-500/30">
+                Kirish
+            </button>
+        </form>
+
+        <!-- FOOTER -->
+        <div class="mt-8 text-center text-sm text-zinc-400">
+            Akkauntingiz yo‘qmi?
+            <a href="#" class="font-medium text-emerald-400 hover:text-emerald-300">
+                Ro‘yxatdan o‘tish
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}

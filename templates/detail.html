@@ -2,95 +2,153 @@
 {% block content %}
 
 <article class="mx-auto max-w-3xl">
+     
+    <!-- STATS -->
+    <div style="margin-bottom: 20px;" class="mt-16 grid grid-cols-2 gap-6">
+
+            <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+                <p class="text-sm text-zinc-400">
+                    ❤️ Likes
+                </p>
+                <p class="mt-1 text-xl font-semibold text-emerald-400">
+                    {{ likes }}
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+                <p class="text-sm text-zinc-400">
+                    👁 Views
+                </p>
+                <p class="mt-1 text-xl font-semibold text-emerald-400">
+                    {{ maqola.views }}
+                </p>
+            </div>
+
+        </div>
+         
+
+        
 
     <!-- ARTICLE CONTENT -->
-    <div class="rounded-3xl border border-zinc-800 bg-zinc-900/80 p-10 shadow-2xl backdrop-blur">
-        <div class="prose prose-invert max-w-none prose-emerald">
+    <div class="relative rounded-3xl border border-zinc-800
+                bg-gradient-to-b from-zinc-900/90 to-black
+                p-10 shadow-2xl backdrop-blur">
+
+        <div class="prose prose-invert max-w-none prose-emerald
+                    prose-headings:text-zinc-100
+                    prose-p:text-zinc-300
+                    prose-pre:bg-zinc-950 prose-pre:border prose-pre:border-zinc-800">
             {{ maqola.content|safe }}
         </div>
+
     </div>
 
     <!-- COMMENTS -->
-    <section class="mt-16">
+    <section class="mt-20">
 
         <!-- HEADER -->
-        <div class="mb-8 flex items-center justify-between">
-            <h2 class="text-2xl font-bold text-zinc-100">Munozara</h2>
-            <span class="text-sm text-zinc-400">{{ comments|length }} ta izoh</span>
+        <div class="mb-10 flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-zinc-100 tracking-tight">
+                Munozara
+            </h2>
+            <span class="text-sm text-zinc-500">
+                {{ comments|length }} ta izoh
+            </span>
         </div>
 
         <!-- COMMENT FORM -->
-        <form class="mb-12">
-            <div class="mb-4 rounded-xl border border-zinc-800 bg-zinc-900">
+         {% if request.user.is_authenticated %}
+           <form class="mb-16">
+            <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-1">
                 <textarea rows="5" placeholder="Izoh yozing..."
-                    class="w-full resize-none bg-transparent p-4 text-sm text-zinc-200
-                           placeholder-zinc-500 focus:outline-none"></textarea>
+                    class="w-full resize-none rounded-xl bg-transparent p-4
+                           text-sm text-zinc-200 placeholder-zinc-500
+                           focus:outline-none"></textarea>
             </div>
 
             <button type="submit"
-                class="inline-flex items-center gap-2 rounded-xl
+                class="mt-4 inline-flex items-center gap-2 rounded-xl
                        bg-emerald-600 px-6 py-3 text-sm font-semibold text-white
-                       transition hover:bg-emerald-500">
+                       transition hover:bg-emerald-500 hover:shadow-lg
+                       hover:shadow-emerald-500/30" >
                 Yuborish →
             </button>
         </form>
+        {% else %}
+        <form class="mb-16">
+            <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-1">
+                <textarea rows="5" placeholder="Izoh yozing..."
+                    class="w-full resize-none rounded-xl bg-transparent p-4
+                           text-sm text-zinc-200 placeholder-zinc-500
+                           focus:outline-none" disabled></textarea>
+            </div>
 
+            <button type="submit"
+                class="mt-4 inline-flex items-center gap-2 rounded-xl
+                       bg-emerald-600 px-6 py-3 text-sm font-semibold text-white
+                       transition hover:bg-emerald-500 hover:shadow-lg
+                       hover:shadow-emerald-500/30">
+                Yuborish →
+            </button>
+        </form>
+        {% endif %}
         <!-- COMMENTS LIST -->
-        <div class="space-y-6">
+        <div class="space-y-8">
 
             {% for comment in comments %}
-            <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+            <div class="rounded-3xl border border-zinc-800
+                        bg-gradient-to-b from-zinc-900/80 to-black
+                        p-6 shadow-xl">
 
-                <p class="text-sm font-semibold text-zinc-100">
-                    {{ comment.user.name }}
-                </p>
-                <p class="mb-3 text-xs text-zinc-500">
-                    {{ comment.vaqti }}
-                </p>
+                <!-- COMMENT HEADER -->
+                <div class="mb-3">
+                    <p class="text-sm font-semibold text-zinc-100">
+                        {{ comment.user.email }}
+                    </p>
+                    <p class="text-xs text-zinc-500">
+                        {{ comment.vaqti }}
+                    </p>
+                </div>
 
-                <p class="text-sm text-zinc-300">
+                <!-- COMMENT BODY -->
+                <p class="text-sm leading-relaxed text-zinc-300">
                     {{ comment.comment }}
                 </p>
 
                 {% if comment.AdminReply %}
-                  <!-- ADMIN REPLY (HARDCODE) -->
-                <div class="mt-6 ml-6 rounded-xl border border-emerald-700/40
-                            bg-emerald-900/20 p-4">
+                <!-- ADMIN REPLY -->
+                <div class="relative mt-6 ml-6 rounded-2xl
+                            bg-gradient-to-br from-emerald-900/40 via-zinc-900 to-zinc-900
+                            p-[1px]">
 
-                    <div class="mb-2">
-                        <span class="rounded bg-emerald-600/20 px-2 py-0.5
-                                     text-xs font-semibold text-emerald-400">
-                            Admin
-                        </span>
+                    <div class="rounded-2xl bg-zinc-950/80 p-5">
+
+                        <div class="mb-3 flex items-center gap-3">
+                            <div class="flex h-9 w-9 items-center justify-center
+                                        rounded-full bg-emerald-600/20 text-emerald-400">
+                                🛡️
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-emerald-400">
+                                    Admin javobi
+                                </p>
+                                <p class="text-xs text-zinc-500">
+                                    Rasmiy izoh
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm leading-relaxed text-zinc-200">
+                            {{ comment.AdminReply }}
+                        </p>
+
                     </div>
-
-                    <p class="text-sm text-emerald-100 leading-relaxed">
-                        {{comment.AdminReply}}
-                    </p>
-
                 </div>
-                {% else %}
                 {% endif %}
 
             </div>
             {% endfor %}
 
-        </div>
-
-        <!-- LIKES -->
-        <div class="mt-12 rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
-            <p class="text-sm text-zinc-300">
-                ❤️ Likes:
-                <span class="font-semibold text-emerald-400">{{ likes }}</span>
-            </p>
-        </div>
-
-        <!-- VIEWS -->
-        <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
-            <p class="text-sm text-zinc-300">
-                Views:
-                <span class="font-semibold text-emerald-400">{{ maqola.views }}</span>
-            </p>
         </div>
 
     </section>

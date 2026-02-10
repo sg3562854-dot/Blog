@@ -8,7 +8,7 @@ class Maqola(models.Model):
     subtitle = models.CharField()
     content = RichTextField()
     created_at = models.DateTimeField(default=timezone.now) 
-    views = models.IntegerField()
+    views = models.PositiveIntegerField(default=True)
     category = models.ForeignKey("Category", on_delete=models.CASCADE)
 
     def __str__(self):
