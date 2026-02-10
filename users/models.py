@@ -9,4 +9,7 @@ class ProfileUser(models.Model):
 
     password = models.CharField()
 
-    manzil = models.CharField()                 
+    manzil = models.CharField()      
+
+    def __str__(self):
+        return f"{self.name}"           
